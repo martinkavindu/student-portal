@@ -7,6 +7,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { Router } from '@angular/router';
+import { AuthService } from '../core/auth.service';
 
 
 @Component({
@@ -18,28 +19,32 @@ import { Router } from '@angular/router';
 })
 export class LoginComponent {
 user={
-  email:'',
+  username:'',
   password:''
 }
-testuser={
-email:'mutuku@gmail.com',
-password:'mutuku'
-}
-validateLogin(email:string,password:string){
-  return email==this.testuser.email && password==this.testuser.password
-}
+
+// validateLogin(email:string,password:string){
+//   return email==this.testuser.email && password==this.testuser.password
+// }
 router= inject(Router);
+private auth = inject(AuthService);
 loginValid:boolean =true;
+loading = false;
+hidePassword = true;
 
   login(){
-    if(this.validateLogin(this.user.email,this.user.password)){
-     localStorage.setItem('loggineduser',JSON.stringify(this.user.email));
-     this.loginValid=true;
-     this.router.navigate(['/dashboard'])
-    }
-    else{
-       this.loginValid=false;
-    }
+  this.loading = true;
+ this.auth.login(this.user.username,this.user.password).subscribe({
+  next:(res)=>{
+localStorage.setItem('token',res.token);
+this.loginValid =true;
+this.router.navigate(['/dashboard']);
+  },
+  error:()=>{
+     this.loginValid = false;
+     this.loading = false;
+  }
+ })
   }
 
 }

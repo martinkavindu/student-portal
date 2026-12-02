@@ -1,21 +1,46 @@
-<mat-card>
-    <mat-card-header>
-        <h2>Login Form</h2>
-    </mat-card-header>
-    <mat-card-content>
-     <form #loginForm = "ngForm" (submit)="login()">
-        <mat-error *ngIf="!loginValid">Incorrect email or password</mat-error>
-        <mat-form-field>
-            <mat-label>Email</mat-label>
-            <input matInput type="email"[(ngModel)]="user.email" name="email"  required>
-            <mat-icon matSuffix>email</mat-icon>
+<div class="login-page">
+
+  <!-- Left: branding -->
+  <div class="brand-panel">
+    <div class="brand-content">
+      <mat-icon class="brand-icon">school</mat-icon>
+      <h1>School Management Portal</h1>
+      
+    </div>
+  </div>
+
+  <!-- Right: form -->
+  <div class="form-panel">
+    <mat-card class="login-card">
+      <h2>Welcome back </h2>
+      <p class="subtitle">Sign in to continue</p>
+
+      <form #loginForm="ngForm" (ngSubmit)="login()">
+        <mat-error class="login-error" *ngIf="!loginValid">
+          Incorrect username or password
+        </mat-error>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input matInput type="text" [(ngModel)]="user.username" name="username" required>
+          <mat-icon matSuffix>person</mat-icon>
         </mat-form-field>
-        <mat-form-field>
-            <mat-label>Password</mat-label>
-            <input matInput type="password" [(ngModel)]="user.password" name="password" required>
-            <mat-icon matSuffix>lock</mat-icon>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'"
+                 [(ngModel)]="user.password" name="password" required>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
         </mat-form-field>
-        <button mat-raised-button color="primary" type="submit"[disabled]="!loginForm.form.valid">Login</button>
-     </form>   
-    </mat-card-content>
-</mat-card>
+
+        <button mat-flat-button color="primary" class="submit-btn"
+                type="submit" [disabled]="!loginForm.form.valid || loading">
+          {{ loading ? 'Signing in...' : 'Login' }}
+        </button>
+      </form>
+    </mat-card>
+  </div>
+
+</div>

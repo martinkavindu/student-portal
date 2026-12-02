@@ -1,0 +1,35 @@
+<div class="wrapper" [class.collapsed]="collapsed()">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <mat-icon>school</mat-icon>
+      <span class="label">School Portal</span>
+    </div>
+
+    <nav>
+      @for (item of menu; track item.link) {
+        <a [routerLink]="item.link" routerLinkActive="active" class="nav-item">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span class="label">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="navbar">
+      <button class="icon-btn" (click)="toggle()"><mat-icon>menu</mat-icon></button>
+      <span class="spacer"></span>
+      <span class="user"><mat-icon>account_circle</mat-icon> Admin</span>
+      <button class="icon-btn" (click)="logout()" title="Logout"><mat-icon>logout</mat-icon></button>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+
+    <footer class="footer">© 2026 School Management System</footer>
+  </div>
+</div>

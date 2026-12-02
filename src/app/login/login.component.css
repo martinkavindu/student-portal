@@ -1,8 +1,66 @@
-mat-card{
-    max-width: 400px;
-    margin: 2em auto;
-    text-align: center;
+.login-page {
+  display: flex;
+  height: 100vh;     
+  overflow: hidden !important;
 }
-mat-form-field{
-    display: block;
+/* ---------- Left panel ---------- */
+.brand-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #fff;
+ 
+  background:
+    linear-gradient(135deg, rgba(63, 81, 181, 0.92), rgba(103, 58, 183, 0.85)),
+   url('/assets/loginbg.jpg') center / cover no-repeat;
+}
+
+.brand-content { max-width: 420px; }
+.brand-icon { font-size: 64px; width: 64px; height: 64px; margin-bottom: 16px; }
+.brand-content h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 12px; }
+.brand-content p { font-size: 1.1rem; opacity: 0.9; line-height: 1.6; }
+
+/* ---------- Right panel ---------- */
+.form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f5f6fa;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.login-card h2 { margin: 0 0 4px; font-size: 1.6rem; }
+.subtitle { color: #777; margin: 0 0 24px; }
+
+form { display: flex; flex-direction: column; gap: 8px; }
+mat-form-field { width: 100%; }
+
+.login-error {
+  background: #fdecea;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.submit-btn {
+  height: 48px;
+  font-size: 1rem;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .brand-panel { display: none; }
 }
