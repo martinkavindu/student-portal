@@ -1,0 +1,74 @@
+<div class="card-header">
+  <div class="avatar">{{ initials }}</div>
+  <div class="who">
+    <h2>{{ student.fullName }}</h2>
+    <p>{{ student.admissionNumber }}</p>
+    <span class="badge" [class.off]="student.status !== 'ACTIVE'">{{ student.status }}</span>
+  </div>
+  <button mat-icon-button mat-dialog-close class="close"><mat-icon>close</mat-icon></button>
+</div>
+
+<mat-dialog-content class="body">
+
+  <section>
+    <h3><mat-icon>person</mat-icon> Personal Information</h3>
+    <div class="grid">
+      <div><label>Gender</label><span>{{ student.gender }}</span></div>
+      <div><label>Date of Birth</label><span>{{ student.dateOfBirth | date:'mediumDate' }}</span></div>
+      <div><label>Email</label><span>{{ student.email || '-' }}</span></div>
+      <div><label>Phone</label><span>{{ student.phoneNumber || '-' }}</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h3><mat-icon>school</mat-icon> Academic Details</h3>
+    <div class="grid">
+      <div><label>Course</label><span>{{ student.course }}</span></div>
+      <div><label>Class</label><span>{{ student.currentClass }}</span></div>
+      <div><label>Stream</label><span>{{ student.stream || '-' }}</span></div>
+      <div><label>Admission Date</label><span>{{ student.admissionDate | date:'mediumDate' }}</span></div>
+      <div><label>Boarder</label><span>{{ student.boarder ? 'Yes' : 'No' }}</span></div>
+      @if (student.boarder) {
+        <div><label>Dormitory</label><span>{{ student.dormitory || '-' }}</span></div>
+      }
+      <div><label>School Transport</label><span>{{ student.usesSchoolTransport ? 'Yes' : 'No' }}</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h3><mat-icon>home</mat-icon> Address</h3>
+    <div class="grid">
+      <div><label>County</label><span>{{ student.address?.county || '-' }}</span></div>
+      <div><label>Sub-County</label><span>{{ student.address?.subCounty || '-' }}</span></div>
+      <div><label>Town</label><span>{{ student.address?.town || '-' }}</span></div>
+      <div><label>Postal Address</label><span>{{ student.address?.postalAddress || '-' }}</span></div>
+      <div class="full"><label>Physical Address</label><span>{{ student.address?.physicalAddress || '-' }}</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h3><mat-icon>family_restroom</mat-icon> Guardians</h3>
+    @for (g of student.guardians; track g.id) {
+      <div class="guardian">
+        <div class="g-top">
+          <strong>{{ g.fullName }}</strong>
+          <span class="rel">{{ g.relationship }}</span>
+          @if (g.primaryContact) { <span class="primary">Primary contact</span> }
+        </div>
+        <div class="g-info">
+          <span><mat-icon>phone</mat-icon> {{ g.phoneNumber }}</span>
+          @if (g.alternatePhoneNumber) { <span><mat-icon>phone_forwarded</mat-icon> {{ g.alternatePhoneNumber }}</span> }
+          @if (g.email) { <span><mat-icon>email</mat-icon> {{ g.email }}</span> }
+          @if (g.occupation) { <span><mat-icon>work</mat-icon> {{ g.occupation }}</span> }
+        </div>
+      </div>
+    } @empty {
+      <p class="muted">No guardians recorded.</p>
+    }
+  </section>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

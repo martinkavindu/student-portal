@@ -23,3 +23,7 @@ table { width: 100%; }
   font-size: .8rem;
 }
 .badge.off { background: #6c757d; }
+.clickable-row { cursor: pointer; }
+.clickable-row:hover { background: #f5f7ff; }
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.header .page-title { margin: 0; }

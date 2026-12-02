@@ -1,0 +1,140 @@
+<div class="header">
+  <h2 class="page-title">Add Student</h2>
+  <a mat-button routerLink="/students"><mat-icon>arrow_back</mat-icon> Back to list</a>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <!-- Personal -->
+  <div class="card">
+    <h3><mat-icon>person</mat-icon> Personal Information</h3>
+    <div class="grid">
+      @for (f of personalFields; track f.name) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ f.label }}</mat-label>
+          <input matInput [type]="f.type" [formControlName]="f.name">
+          <mat-error>{{ errorText(form.get(f.name)) }}</mat-error>
+        </mat-form-field>
+      }
+      <mat-form-field appearance="outline">
+        <mat-label>Gender</mat-label>
+        <mat-select formControlName="gender">
+          @for (g of genders; track g) { <mat-option [value]="g">{{ g }}</mat-option> }
+        </mat-select>
+        <mat-error>This field is required</mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Address -->
+  <div class="card" formGroupName="address">
+    <h3><mat-icon>home</mat-icon> Address</h3>
+    <div class="grid">
+      @for (f of addressFields; track f.name) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ f.label }}</mat-label>
+          <input matInput [formControlName]="f.name">
+        </mat-form-field>
+      }
+    </div>
+  </div>
+
+  <!-- School -->
+  <div class="card">
+    <h3><mat-icon>school</mat-icon> School Details</h3>
+    <div class="grid">
+      @for (f of schoolFields; track f.name) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ f.label }}</mat-label>
+          <input matInput [type]="f.type" [formControlName]="f.name">
+          <mat-error>{{ errorText(form.get(f.name)) }}</mat-error>
+        </mat-form-field>
+      }
+    </div>
+    <div class="checks">
+      <mat-checkbox formControlName="boarder">Boarder</mat-checkbox>
+      <mat-checkbox formControlName="usesSchoolTransport">Uses school transport</mat-checkbox>
+    </div>
+    @if (form.controls.boarder.value) {
+      <mat-form-field appearance="outline" class="dorm">
+        <mat-label>Dormitory</mat-label>
+        <input matInput formControlName="dormitory">
+      </mat-form-field>
+    }
+  </div>
+
+  <!-- Health -->
+  <div class="card">
+    <h3><mat-icon>medical_services</mat-icon> Health &amp; Emergency</h3>
+    <div class="grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Blood Group</mat-label>
+        <mat-select formControlName="bloodGroup">
+          <mat-option [value]="null">None</mat-option>
+          @for (b of bloodGroups; track b) { <mat-option [value]="b">{{ b }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      @for (f of healthFields; track f.name) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ f.label }}</mat-label>
+          <input matInput [formControlName]="f.name">
+          <mat-error>{{ errorText(form.get(f.name)) }}</mat-error>
+        </mat-form-field>
+      }
+    </div>
+  </div>
+
+  <!-- Guardians -->
+  <div class="card">
+    <div class="card-title-row">
+      <h3><mat-icon>family_restroom</mat-icon> Guardians</h3>
+      <button mat-stroked-button type="button" (click)="addGuardian()">
+        <mat-icon>add</mat-icon> Add guardian
+      </button>
+    </div>
+
+    <div formArrayName="guardians">
+      @for (g of guardians.controls; track g; let i = $index) {
+        <div class="guardian" [formGroupName]="i">
+          <div class="g-head">
+            <strong>Guardian {{ i + 1 }}</strong>
+            <span class="spacer"></span>
+            <mat-checkbox formControlName="primaryContact" (change)="setPrimary(i)">
+              Primary contact
+            </mat-checkbox>
+            <button mat-icon-button type="button" (click)="removeGuardian(i)"
+                    [disabled]="guardians.length === 1" title="Remove">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+
+          <div class="grid">
+            @for (f of guardianFields; track f.name) {
+              <mat-form-field appearance="outline">
+                <mat-label>{{ f.label }}</mat-label>
+                <input matInput [formControlName]="f.name">
+                <mat-error>{{ errorText(g.get(f.name)) }}</mat-error>
+              </mat-form-field>
+            }
+            <mat-form-field appearance="outline">
+              <mat-label>Relationship</mat-label>
+              <mat-select formControlName="relationship">
+                @for (r of relationships; track r) { <mat-option [value]="r">{{ r }}</mat-option> }
+              </mat-select>
+              <mat-error>This field is required</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (error) { <p class="error">{{ error }}</p> }
+
+  <div class="actions">
+    <a mat-button routerLink="/students">Cancel</a>
+    <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+      {{ saving ? 'Saving...' : 'Save Student' }}
+    </button>
+  </div>
+</form>

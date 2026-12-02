@@ -1,4 +1,9 @@
-<h2 class="page-title">Students</h2>
+<div class="header">
+  <h2 class="page-title">Students</h2>
+  <button mat-flat-button color="primary" routerLink="/students/new">
+    <mat-icon>add</mat-icon> Add Student
+  </button>
+</div>
 
 <div class="card">
   <div class="toolbar">
@@ -29,7 +34,10 @@
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    <!-- CHANGED: click opens the details dialog -->
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"
+        class="clickable-row" (click)="openDetails(row)"></tr>
 
     <tr class="mat-row" *matNoDataRow>
       <td class="mat-cell" [attr.colspan]="displayedColumns.length">No students found.</td>

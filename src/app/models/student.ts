@@ -45,3 +45,44 @@ export interface Page<T> {
   number: number;   
   size: number;
 }
+export interface CreateGuardian {
+  fullName: string;
+  relationship: string;
+  phoneNumber: string;
+  alternatePhoneNumber: string | null;
+  email: string | null;
+  occupation: string | null;
+  nationalId: string | null;
+  primaryContact: boolean;
+}
+
+
+export interface CreateStudentRequest {
+  firstName: string;
+  middleName: string | null;
+  lastName: string;
+  dateOfBirth: string;
+  gender: string;
+  email: string | null;
+  phoneNumber: string | null;
+  nationality: string | null;
+  religion: string | null;
+  upiNumber: string | null;
+  birthCertificateNumber: string | null;
+  address: Address;
+  admissionDate: string;
+  previousSchool: string | null;
+  course: string;
+  currentClass: string;
+  stream: string | null;
+  boarder: boolean;
+  dormitory: string | null;
+  usesSchoolTransport: boolean;
+  bloodGroup: string | null;
+  allergies: string | null;
+  medicalConditions: string | null;
+  specialNeeds: string | null;
+  emergencyContactName: string | null;
+  emergencyContactPhone: string | null;
+  guardians: CreateGuardian[];
+}

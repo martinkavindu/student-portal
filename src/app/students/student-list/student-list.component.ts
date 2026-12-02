@@ -4,19 +4,23 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { StudentService } from '../../services/student.service';
 import { Student } from '../../models/student';
+import { StudentDetailsComponent } from '../student-details/student-details.component';
 
 @Component({
   selector: 'app-student-list',
   standalone: true,
-  imports: [MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatIconModule],
+  imports: [MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatIconModule, RouterLink, MatButtonModule],
   templateUrl: './student-list.component.html',
   styleUrl: './student-list.component.css'
 })
 export class StudentListComponent implements OnInit {
   private studentService = inject(StudentService);
-
+private dialog = inject(MatDialog);
   simpleColumns = [
     { key: 'admissionNumber', label: 'Adm No' },
     { key: 'fullName',        label: 'Full Name' },
@@ -53,6 +57,15 @@ export class StudentListComponent implements OnInit {
       }
     });
   }
+
+  openDetails(student: Student) {
+  this.dialog.open(StudentDetailsComponent, {
+    data: student,
+    width: '700px',
+    maxWidth: '95vw',
+    autoFocus: false
+  });
+}
 
   onPage(event: PageEvent) {
     this.pageIndex = event.pageIndex;
