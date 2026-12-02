@@ -1,0 +1,47 @@
+<h2 class="page-title">Students</h2>
+
+<div class="card">
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="search">
+      <mat-label>Filter this page</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Name, class, phone...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  @if (loading) { <p class="msg">Loading students...</p> }
+  @if (error)   { <p class="msg error">{{ error }} <a (click)="load()">Retry</a></p> }
+
+  <table mat-table [dataSource]="dataSource" [hidden]="loading || !!error">
+
+    @for (col of simpleColumns; track col.key) {
+      <ng-container [matColumnDef]="col.key">
+        <th mat-header-cell *matHeaderCellDef>{{ col.label }}</th>
+        <td mat-cell *matCellDef="let s">{{ s[col.key] }}</td>
+      </ng-container>
+    }
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let s">
+        <span class="badge" [class.off]="s.status !== 'ACTIVE'">{{ s.status }}</span>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">No students found.</td>
+    </tr>
+  </table>
+
+  <mat-paginator
+    [length]="totalElements"
+    [pageSize]="pageSize"
+    [pageIndex]="pageIndex"
+    [pageSizeOptions]="[5, 10, 25]"
+    (page)="onPage($event)"
+    showFirstLastButtons>
+  </mat-paginator>
+</div>
