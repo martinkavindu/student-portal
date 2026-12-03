@@ -1,9 +1,9 @@
 <div class="header">
-  <h2 class="page-title">Add Student</h2>
+  <h2 class="page-title">{{ isEdit ? 'Edit Student' : 'Add Student' }}</h2>
   <a mat-button routerLink="/students"><mat-icon>arrow_back</mat-icon> Back to list</a>
 </div>
-
-<form [formGroup]="form" (ngSubmit)="submit()">
+@if (loading) { <p>Loading student...</p> }
+<form [formGroup]="form" (ngSubmit)="submit()" [hidden]="loading">
 
   <!-- Personal -->
   <div class="card">
@@ -134,7 +134,7 @@
   <div class="actions">
     <a mat-button routerLink="/students">Cancel</a>
     <button mat-flat-button color="primary" type="submit" [disabled]="saving">
-      {{ saving ? 'Saving...' : 'Save Student' }}
+      {{ saving ? 'Saving...' : (isEdit ? 'Update Student' : 'Save Student') }}
     </button>
   </div>
 </form>

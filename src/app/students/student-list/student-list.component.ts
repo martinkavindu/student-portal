@@ -29,7 +29,7 @@ private dialog = inject(MatDialog);
     { key: 'stream',          label: 'Stream' },
     { key: 'phoneNumber',     label: 'Phone' },
   ];
-  displayedColumns = [...this.simpleColumns.map(c => c.key), 'status'];
+ displayedColumns = [...this.simpleColumns.map(c => c.key), 'status', 'actions'];
 
   dataSource = new MatTableDataSource<Student>([]);
   totalElements = 0;

@@ -64,3 +64,5 @@ th { background: #fafafa; font-weight: 600; font-size: .9rem; }
   font-size: .8rem;
 }
 .badge.off { background: #6c757d; }
+.msg { padding: 16px; color: #666; }
+.msg.error { color: #dc3545; }

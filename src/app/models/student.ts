@@ -1,4 +1,3 @@
-
 export interface Address {
   county: string;
   subCounty: string;
@@ -35,6 +34,20 @@ export interface Student {
   boarder: boolean;
   dormitory: string | null;
   usesSchoolTransport: boolean;
+  firstName?: string;
+  middleName?: string | null;
+  lastName?: string;
+  nationality?: string | null;
+  religion?: string | null;
+  upiNumber?: string | null;
+  birthCertificateNumber?: string | null;
+  previousSchool?: string | null;
+  bloodGroup?: string | null;
+  allergies?: string | null;
+  medicalConditions?: string | null;
+  specialNeeds?: string | null;
+  emergencyContactName?: string | null;
+  emergencyContactPhone?: string | null;
   guardians: Guardian[];
 }
 
@@ -42,7 +55,7 @@ export interface Page<T> {
   content: T[];
   totalElements: number;
   totalPages: number;
-  number: number;   
+  number: number;
   size: number;
 }
 export interface CreateGuardian {
@@ -55,7 +68,6 @@ export interface CreateGuardian {
   nationalId: string | null;
   primaryContact: boolean;
 }
-
 
 export interface CreateStudentRequest {
   firstName: string;

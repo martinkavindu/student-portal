@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject,OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink,ActivatedRoute } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -9,14 +9,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { StudentService } from '../../services/student.service';
-import { CreateStudentRequest } from '../../models/student';
+import { CreateStudentRequest,Student  } from '../../models/student';
 
 @Component({
   selector: 'app-student-form',
   standalone: true,
   imports: [
     ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule,
-    MatSelectModule, MatCheckboxModule, MatButtonModule, MatIconModule
+    MatSelectModule, MatCheckboxModule, MatButtonModule, MatIconModule,
   ],
   templateUrl: './student-form.component.html',
   styleUrl: './student-form.component.css'
@@ -26,9 +26,14 @@ export class StudentFormComponent {
   private studentService = inject(StudentService);
   private router = inject(Router);
   private snack = inject(MatSnackBar);
+  private route = inject(ActivatedRoute);
 
   saving = false;
   error = '';
+    studentId: number | null = null;
+  loading = false;
+
+  get isEdit() { return this.studentId !== null; }
 
 
   genders = ['MALE', 'FEMALE'];
@@ -145,33 +150,64 @@ export class StudentFormComponent {
     this.guardians.controls.forEach((g, i) =>
       g.controls.primaryContact.setValue(i === index));
   }
+  ngOnInit() {
+  const id = this.route.snapshot.paramMap.get('id');
+  if (!id) return;
+
+  this.studentId = Number(id);
+  this.loading = true;
+  this.studentService.getById(this.studentId).subscribe({
+    next: (s) => { this.populate(s); this.loading = false; },
+    error: () => { this.loading = false; this.error = 'Failed to load student.'; }
+  });
+}
+
+private populate(s: Student) {
+  this.form.patchValue(s as any);   
+
+  // rebuild the guardians array
+  this.guardians.clear();
+  if (s.guardians?.length) {
+    s.guardians.forEach(g => {
+      const group = this.newGuardian();
+      group.patchValue(g as any);
+      this.guardians.push(group);
+    });
+  } else {
+    this.guardians.push(this.newGuardian(true));
+  }
+}
 
   errorText(c: AbstractControl | null) {
     return c?.hasError('required') ? 'This field is required' : 'Invalid format';
   }
 
   submit() {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
-    this.saving = true;
-    this.error = '';
-
-    const payload = this.clean(this.form.getRawValue()) as CreateStudentRequest;
-    if (!payload.boarder) payload.dormitory = null;
-
-    this.studentService.create(payload).subscribe({
-      next: () => {
-        this.snack.open('Student created successfully', 'OK', { duration: 3000 });
-        this.router.navigate(['/students']);
-      },
-      error: (err) => {
-        this.saving = false;
-        this.error = err.error?.message || 'Failed to create student. Check the details and try again.';
-      }
-    });
+  if (this.form.invalid) {
+    this.form.markAllAsTouched();
+    return;
   }
+  this.saving = true;
+  this.error = '';
+
+  const payload = this.clean(this.form.getRawValue()) as CreateStudentRequest;
+  if (!payload.boarder) payload.dormitory = null;
+
+  const request$ = this.isEdit
+    ? this.studentService.update(this.studentId!, payload)
+    : this.studentService.create(payload);
+
+  request$.subscribe({
+    next: () => {
+      this.snack.open(this.isEdit ? 'Student updated' : 'Student created', 'OK', { duration: 3000 });
+      this.router.navigate(['/students']);
+    },
+    error: (err) => {
+      this.saving = false;
+      this.error = err.error?.message || 'Failed to save student. Check the details and try again.';
+    }
+  });
+}
   private clean(value: any): any {
     if (Array.isArray(value)) return value.map(v => this.clean(v));
     if (value && typeof value === 'object') {
