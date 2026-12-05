@@ -18,6 +18,7 @@ export class AdminLayoutComponent {
     { label: 'Dashboard', icon: 'dashboard', link: '/dashboard' },
     { label: 'Students',  icon: 'school',    link: '/students' },
     { label: 'Teachers',  icon: 'person',    link: '/teachers' },
+    { label: 'Subjects', icon: 'menu_book', link: '/subjects' },
     { label: 'Classes',   icon: 'class',     link: '/classes' },
     { label: 'Fees',      icon: 'payments',  link: '/fees' },
   ];

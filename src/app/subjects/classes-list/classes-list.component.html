@@ -1,0 +1,95 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Classes</h2>
+  <button class="btn btn-primary" type="button" (click)="openAdd()">+ Add Class</button>
+</div>
+
+@if (showForm) {
+  <div class="card shadow-sm mb-4">
+    <div class="card-header fw-semibold">{{ isEdit ? 'Edit Class' : 'Add Class' }}</div>
+    <div class="card-body">
+
+      @if (formError) {
+        <div class="alert alert-danger py-2">{{ formError }}</div>
+      }
+
+      <form #f="ngForm" (ngSubmit)="save()" novalidate>
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <label for="code" class="form-label">Code</label>
+            <input id="code" name="code" class="form-control"
+                   [(ngModel)]="form.code" #code="ngModel" required
+                   [readonly]="isEdit"
+                   [class.is-invalid]="code.invalid && (code.touched || f.submitted)">
+            <div class="invalid-feedback">Code is required.</div>
+          </div>
+
+          <div class="col-md-8">
+            <label for="name" class="form-label">Name</label>
+            <input id="name" name="name" class="form-control"
+                   [(ngModel)]="form.name" #name="ngModel" required
+                   [class.is-invalid]="name.invalid && (name.touched || f.submitted)">
+            <div class="invalid-feedback">Name is required.</div>
+          </div>
+
+        </div>
+
+        <div class="d-flex gap-2 justify-content-end mt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="saving">
+            @if (saving) { <span class="spinner-border spinner-border-sm me-1"></span> }
+            {{ isEdit ? 'Update' : 'Save' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<div class="card shadow-sm">
+  <div class="card-body">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <input class="form-control" style="max-width: 320px"
+             placeholder="Search code or name..." [(ngModel)]="search">
+      <small class="text-muted">{{ filtered.length }} of {{ classes.length }} classes</small>
+    </div>
+
+    @if (loading) {
+      <div class="text-center py-4"><div class="spinner-border" role="status"></div></div>
+    }
+
+    @if (error) {
+      <div class="alert alert-danger">
+        {{ error }} <button class="btn btn-link alert-link p-0 align-baseline" (click)="load()">Retry</button>
+      </div>
+    }
+
+    @if (!loading && !error) {
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Code</th>
+              <th>Name</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of filtered; track c.code) {
+              <tr>
+                <td><span class="badge text-bg-secondary">{{ c.code }}</span></td>
+                <td>{{ c.name }}</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-primary" (click)="openEdit(c)">Edit</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="3" class="text-center text-muted py-4">No classes found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

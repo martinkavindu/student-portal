@@ -1,0 +1,100 @@
+<div class="header">
+  <h2 class="page-title">{{ isEdit ? 'Edit Teacher' : 'Add Teacher' }}</h2>
+  <a mat-button routerLink="/teachers"><mat-icon>arrow_back</mat-icon> Back to list</a>
+</div>
+
+@if (loading) { <p>Loading teacher...</p> }
+
+<form [formGroup]="form" (ngSubmit)="submit()" [hidden]="loading">
+
+  <!-- Personal -->
+  <div class="card">
+    <h3><mat-icon>person</mat-icon> Personal Information</h3>
+    <div class="grid">
+      @for (f of personalFields; track f.name) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ f.label }}</mat-label>
+          <input matInput [type]="f.type" [formControlName]="f.name">
+          <mat-error>{{ errorText(form.get(f.name)) }}</mat-error>
+        </mat-form-field>
+      }
+      <mat-form-field appearance="outline">
+        <mat-label>Gender</mat-label>
+        <mat-select formControlName="gender">
+          @for (g of genders; track g) { <mat-option [value]="g">{{ g }}</mat-option> }
+        </mat-select>
+        <mat-error>This field is required</mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Address -->
+  <div class="card" formGroupName="address">
+    <h3><mat-icon>home</mat-icon> Address</h3>
+    <div class="grid">
+      @for (f of addressFields; track f.name) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ f.label }}</mat-label>
+          <input matInput [formControlName]="f.name">
+        </mat-form-field>
+      }
+    </div>
+  </div>
+
+  <!-- Employment -->
+  <div class="card">
+    <h3><mat-icon>badge</mat-icon> Employment</h3>
+    <div class="grid">
+      @for (f of employmentFields; track f.name) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ f.label }}</mat-label>
+          <input matInput [type]="f.type" [formControlName]="f.name">
+          <mat-error>{{ errorText(form.get(f.name)) }}</mat-error>
+        </mat-form-field>
+      }
+
+      <mat-form-field appearance="outline">
+        <mat-label>Employment Type</mat-label>
+        <mat-select formControlName="employmentType">
+          @for (e of employmentTypes; track e) { <mat-option [value]="e">{{ e }}</mat-option> }
+        </mat-select>
+        <mat-error>This field is required</mat-error>
+      </mat-form-field>
+
+      @if (isEdit) {
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            @for (s of statuses; track s) { <mat-option [value]="s">{{ s }}</mat-option> }
+          </mat-select>
+        </mat-form-field>
+      }
+    </div>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Subjects</mat-label>
+      <mat-chip-grid multiple #chipGrid>
+        @for (s of subjects.value; track s) {
+          <mat-chip-row (removed)="removeSubject(s)">
+            {{ s }}
+            <button matChipRemove type="button"><mat-icon>cancel</mat-icon></button>
+          </mat-chip-row>
+        }
+      </mat-chip-grid>
+      <input placeholder="Type a subject, press Enter"
+             [matChipInputFor]="chipGrid"
+             [matChipInputSeparatorKeyCodes]="separatorKeys"
+             [matChipInputAddOnBlur]="true"
+             (matChipInputTokenEnd)="addSubject($event)">
+    </mat-form-field>
+  </div>
+
+  @if (error) { <p class="error">{{ error }}</p> }
+
+  <div class="actions">
+    <a mat-button routerLink="/teachers">Cancel</a>
+    <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+      {{ saving ? 'Saving...' : (isEdit ? 'Update Teacher' : 'Save Teacher') }}
+    </button>
+  </div>
+</form>

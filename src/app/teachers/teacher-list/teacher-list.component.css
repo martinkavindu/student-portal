@@ -1,0 +1,30 @@
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.page-title { margin: 0; font-weight: 500; }
+
+.card {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+  padding: 16px;
+}
+
+.toolbar { display: flex; margin-bottom: 8px; }
+.search { width: 320px; }
+table { width: 100%; }
+
+.msg { padding: 16px; color: #666; }
+.msg.error { color: #dc3545; }
+.msg a { cursor: pointer; text-decoration: underline; margin-left: 8px; }
+
+.badge { background: #28a745; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: .8rem; }
+.badge.off { background: #6c757d; }
+
+.chip {
+  display: inline-block;
+  background: #e8eaf6;
+  color: #3f51b5;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: .75rem;
+  margin: 2px 4px 2px 0;
+}

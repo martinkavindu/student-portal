@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { StudentService } from '../services/student.service';
 import { Student } from '../models/student';
+import { TeacherService } from '../services/teacher.service';
 
 interface StatBox {
   title: string;
@@ -22,7 +23,7 @@ interface StatBox {
 })
 export class DashboardComponent implements OnInit {
   private studentService = inject(StudentService);
-
+  private teacherService = inject(TeacherService);
   loading = true;
   error = '';
 
@@ -47,5 +48,9 @@ export class DashboardComponent implements OnInit {
         this.loading = false;
       }
     });
+    this.teacherService.getAll(0, 1).subscribe({
+  next: (res) => this.stats[1].value = res.totalElements,
+  error: () => this.stats[1].value = '—'
+});
   }
 }
